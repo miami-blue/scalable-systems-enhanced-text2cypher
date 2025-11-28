@@ -1,0 +1,26 @@
+[
+    {
+        "question": "Which scholars won prizes in Physics?",
+        "cypher": "MATCH (s:Scholar)-[:WON]->(p:Prize) WHERE lower(p.category) CONTAINS 'physics' RETURN s.knownName"
+    },
+    {
+        "question": "How many scholars were affiliated with MIT?",
+        "cypher": "MATCH (s:Scholar)-[:AFFILIATED_WITH]->(i:Institution) WHERE lower(i.name) CONTAINS 'mit' RETURN count(s)"
+    },
+    {
+        "question": "List all prizes won by scholars born in Germany",
+        "cypher": "MATCH (s:Scholar)-[:BORN_IN]->(c:Country), (s)-[:WON]->(p:Prize) WHERE lower(c.name) CONTAINS 'germany' RETURN p.category, p.year"
+    },
+    {
+        "question": "Which institutions are located in Cambridge?",
+        "cypher": "MATCH (i:Institution)-[:LOCATED_IN]->(c:City) WHERE lower(c.name) CONTAINS 'cambridge' RETURN i.name"
+    },
+    {
+        "question": "Find scholars who won multiple prizes",
+        "cypher": "MATCH (s:Scholar)-[:WON]->(p:Prize) WITH s, count(p) AS prize_count WHERE prize_count > 1 RETURN s.knownName, prize_count"
+    },
+    {
+        "question": "What prizes were awarded in 1921?",
+        "cypher": "MATCH (p:Prize) WHERE p.year = 1921 RETURN p.category, p.motivation"
+    }
+]
